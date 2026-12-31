@@ -142,7 +142,7 @@ const LBL={name:'Area',total:'Total ADSB Farmers',reg:'FR ID Registered',prog:'F
 document.querySelectorAll('th[data-t="a"]').forEach(th=>{if(LBL[th.dataset.k])th.textContent=LBL[th.dataset.k]});
 // ======================================================
 let selM=new Set(),selV=new Set(),areas=[],rows=[],feedback={},session=null,pendingImport=null,page=0,editing=null,loadedAt='',audit=[],busy=false,requestId=0;
-const API_URL=''; // paste the ADSB /exec address here only if this page is hosted outside Apps Script (e.g. GitHub Pages)
+const API_URL='https://script.google.com/macros/s/AKfycbyMNDZKOveO2vW3lP3SJ_FAOp0TJq9y1-I4MxCSYVY6LJucgYsdLRy87ylSU2nbvQA9/exec'; // paste the ADSB /exec address here only if this page is hosted outside Apps Script (e.g. GitHub Pages)
 const hasApi=()=>/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(API_URL);
 // ---- Device cache (IndexedDB). Failures are ignored: the page then simply loads from the server. ----
 const OV_TTL=10*60e3,LIST_TTL=5*60e3,KEEP=24*3600e3;
