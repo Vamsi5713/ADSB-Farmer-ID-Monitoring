@@ -1,0 +1,124 @@
+ADSB FARMER ID MONITORING - SETUP
+=================================
+
+This dashboard has two parts:
+  1. The page (index.html)     - can be hosted on GitHub Pages.
+  2. The backend (Code.gs)     - runs in Google Apps Script and keeps all data
+                                 in private Google Sheets.
+
+
+A. WHAT TO PUT ON GITHUB
+------------------------
+  YES   index.html   (ADSB_Index.html, renamed)
+  YES   SETUP.txt    (this file)
+
+  NEVER put these on GitHub:
+  NO    Code.gs                       it has the admin mobile numbers
+  NO    ADSB_secret_key.txt           the secret key file
+  NO    Farmer files (CSV / XLSX)     Aadhaar and mobile numbers
+  NO    MAO / RSK contact files
+  NO    Farmer ID Initiated list and tracking files
+  NO    Admin PIN, Google Sheet links
+
+  A file deleted from GitHub can still be seen in the History.
+  So check before uploading.
+
+
+B. BACKEND, FIRST TIME ONLY
+---------------------------
+  Skip this part if the dashboard is already working.
+
+  1. Open the Google Sheet "ADSB Farmer ID Monitoring" (keep it private).
+     Extensions > Apps Script.
+  2. Paste ADSB_Code.gs into Code.gs. Check the admin numbers in the ADMINS
+     line at the top.
+  3. Files > + > HTML, name it Index. Paste ADSB_Index.html into it.
+  4. Ctrl + S.
+  5. Choose the function "setup" > Run > allow the Google permissions.
+     The admin PIN is shown in the Execution log. Keep it private.
+  6. Deploy > New deployment > Web app
+        Execute as      : Me
+        Who has access  : Anyone
+  7. Copy the Web app URL. It ends with /exec
+
+
+C. HOST THE PAGE ON GITHUB PAGES
+--------------------------------
+  1. Get the address: Apps Script > Deploy > Manage deployments > copy the
+     Web app URL. It must look like this:
+        https://script.google.com/macros/s/XXXXXXXX/exec
+     Do not use the address that ends with /dev
+  2. Make a copy of ADSB_Index.html and rename it to index.html (small letters).
+  3. Open index.html in Notepad. Ctrl + F and search:
+        const API_URL=''
+     Paste the address between the two quotes:
+        const API_URL='https://script.google.com/macros/s/XXXXXXXX/exec'
+     Do not change anything else. Save.
+  4. GitHub > New repository, for example adsb-farmer-id-monitoring > Public.
+     Use a separate repository. Do not replace the Tier-2 files.
+  5. Add file > Upload files > index.html and SETUP.txt > Commit changes.
+  6. Settings > Pages > Source: Deploy from a branch
+        Branch: main      Folder: / (root)      > Save
+  7. Wait 1-2 minutes. The dashboard opens at:
+        https://YOUR-GITHUB-NAME.github.io/adsb-farmer-id-monitoring/
+
+  The old /exec address also keeps working. Both show the same data.
+
+
+D. FIRST ADMIN LOGIN ON THE GITHUB ADDRESS
+------------------------------------------
+  The browser treats this as a new website, so once on each computer:
+  1. Login again as admin.
+  2. When "Secret key file" is asked under Data management, choose the FIRST
+     ADSB_secret_key.txt. Do not create a new key.
+  3. To see full Aadhaar numbers: read the report files again and press
+     "Show full Aadhaar on this computer (no upload)".
+  Officers only need to login again.
+
+
+E. WHEN NEW VERSIONS OF THE FILES COME
+--------------------------------------
+  Code.gs changed:
+     Apps Script > paste > Ctrl + S > Deploy > Manage deployments > Edit
+     (pencil) > Version: New version > Deploy.
+     The /exec address stays the same. Do not choose "New deployment", because
+     that gives a new address.
+
+  Index changed:
+     1. Paste into Index in Apps Script and deploy a New version as above.
+     2. Put the /exec address in API_URL again (part C, step 3), then upload it
+        to GitHub as index.html. The new file always comes with API_URL empty.
+
+  If both changed, update both on the same day.
+  Then press Ctrl + Shift + R on the dashboard. "setup" is not needed.
+
+
+F. REGULAR WORK (ADMIN LOGIN > DATA MANAGEMENT)
+-----------------------------------------------
+  1. Contacts : upload the MAO and RSK contact files. Those officers can then
+                login with their mobile number.
+  2. Report   : select all output files of the check script together >
+                Read files > check the counts > choose
+                   Cumulate = add new farmers, update existing farmers
+                   Replace  = remove old farmers, load only the new files
+                > Upload. Keep the tab open until "Done".
+                Officers' remarks stay with the same Aadhaar / Farmer ID.
+  3. Tracking : download the Farmer ID Initiated list > run it through the
+                check script > upload the output here.
+
+  Do not open and save the CSV files in Excel before uploading. Excel changes
+  the long numbers.
+
+
+G. IF SOMETHING GOES WRONG
+--------------------------
+  "Setup required"             API_URL in index.html is empty or wrong (part C).
+  "Unknown function" or        Code.gs is old, or New version was not deployed
+  "Invalid file"               (part E).
+  "Different secret key"       Choose the FIRST ADSB_secret_key.txt file.
+  "Login expired"              Login again.
+  Old page still shows         Ctrl + Shift + R. GitHub can take a few minutes.
+  GitHub shows 404             The file name must be index.html, and Pages must
+                               be on (part C, step 6).
+  Counts not changed after     They refresh every 30 minutes.
+  officers' updates
