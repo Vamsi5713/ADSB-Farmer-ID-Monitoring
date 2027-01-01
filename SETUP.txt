@@ -44,22 +44,16 @@ B. BACKEND, FIRST TIME ONLY
 
 C. HOST THE PAGE ON GITHUB PAGES
 --------------------------------
-  1. Get the address: Apps Script > Deploy > Manage deployments > copy the
-     Web app URL. It must look like this:
-        https://script.google.com/macros/s/XXXXXXXX/exec
-     Do not use the address that ends with /dev
+  1. ADSB_Index.html already has the /exec address of this dashboard in the
+     line that starts with   const API_URL=
+     Change it only if a new deployment gave a new /exec address.
   2. Make a copy of ADSB_Index.html and rename it to index.html (small letters).
-  3. Open index.html in Notepad. Ctrl + F and search:
-        const API_URL=''
-     Paste the address between the two quotes:
-        const API_URL='https://script.google.com/macros/s/XXXXXXXX/exec'
-     Do not change anything else. Save.
-  4. GitHub > New repository, for example adsb-farmer-id-monitoring > Public.
+  3. GitHub > New repository, for example adsb-farmer-id-monitoring > Public.
      Use a separate repository. Do not replace the Tier-2 files.
-  5. Add file > Upload files > index.html and SETUP.txt > Commit changes.
-  6. Settings > Pages > Source: Deploy from a branch
+  4. Add file > Upload files > index.html and SETUP.txt > Commit changes.
+  5. Settings > Pages > Source: Deploy from a branch
         Branch: main      Folder: / (root)      > Save
-  7. Wait 1-2 minutes. The dashboard opens at:
+  6. Wait 1-2 minutes. The dashboard opens at:
         https://YOUR-GITHUB-NAME.github.io/adsb-farmer-id-monitoring/
 
   The old /exec address also keeps working. Both show the same data.
@@ -86,8 +80,8 @@ E. WHEN NEW VERSIONS OF THE FILES COME
 
   Index changed:
      1. Paste into Index in Apps Script and deploy a New version as above.
-     2. Put the /exec address in API_URL again (part C, step 3), then upload it
-        to GitHub as index.html. The new file always comes with API_URL empty.
+     2. Upload the same file to GitHub as index.html. The address is already
+        in it.
 
   If both changed, update both on the same day.
   Then press Ctrl + Shift + R on the dashboard. "setup" is not needed.
@@ -124,6 +118,6 @@ G. IF SOMETHING GOES WRONG
   "Login expired"              Login again.
   Old page still shows         Ctrl + Shift + R. GitHub can take a few minutes.
   GitHub shows 404             The file name must be index.html, and Pages must
-                               be on (part C, step 6).
-  Counts not changed after     They refresh every 30 minutes.
+                               be on (part C, step 5).
+  Counts not changed after     Wait 1-2 minutes with the page open.
   officers' updates
