@@ -65,8 +65,6 @@ D. FIRST ADMIN LOGIN ON THE GITHUB ADDRESS
   1. Login again as admin.
   2. When "Secret key file" is asked under Data management, choose the FIRST
      ADSB_secret_key.txt. Do not create a new key.
-  3. To see full Aadhaar numbers: read the report files again and press
-     "Show full Aadhaar on this computer (no upload)".
   Officers only need to login again.
 
 
